@@ -1,0 +1,12 @@
+node_modules
+build
+dist
+.env
+.env.local
+.env.production
+.env.*.local
+api/vendor
+api/writable
+app.zip
+*.log
+.DS_Store

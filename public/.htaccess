@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Map /uploads requests to the api folder
+  RewriteRule ^uploads/(.*)$ api/public/uploads/$1 [L]
+
+  RewriteRule ^index\.html$ - [L]
+  # If the requested filename is not a directory and not a file,
+  # rewrite it to index.html so React Router can handle it.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
