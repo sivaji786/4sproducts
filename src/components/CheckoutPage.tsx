@@ -10,6 +10,7 @@ import { ArrowLeft, ShoppingBag, CheckCircle, Loader2 } from "lucide-react";
 import orderService, { OrderRequest } from "../services/order.service";
 import { toast } from "sonner";
 import { getImageUrl } from "../utils/imageHelper";
+import { Footer } from "./Footer";
 
 interface CheckoutPageProps {
     currentUser: {
@@ -21,9 +22,13 @@ interface CheckoutPageProps {
     onBack: () => void;
     onSuccess: (orderId: string) => void;
     onCartClick?: () => void;
+    onAboutClick?: () => void;
+    onPrivacyClick?: () => void;
+    onDeliveryClick?: () => void;
+    onDisclaimerClick?: () => void;
 }
 
-export function CheckoutPage({ currentUser, onBack, onSuccess, onCartClick }: CheckoutPageProps) {
+export function CheckoutPage({ currentUser, onBack, onSuccess, onCartClick, onAboutClick, onPrivacyClick, onDeliveryClick, onDisclaimerClick }: CheckoutPageProps) {
     const { items, getTotalPrice, clearCart } = useCartStore();
     const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
@@ -89,7 +94,7 @@ export function CheckoutPage({ currentUser, onBack, onSuccess, onCartClick }: Ch
 
     return (
         <div className="min-h-screen bg-slate-50">
-            <Header onCartClick={onCartClick} />
+            <Header onCartClick={onCartClick} onAboutClick={onAboutClick} />
             <div className="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
                 <button
                     onClick={onBack}
@@ -236,6 +241,13 @@ export function CheckoutPage({ currentUser, onBack, onSuccess, onCartClick }: Ch
                     </div>
                 </div>
             </div>
+            <Footer
+                onTermsClick={() => window.location.hash = "terms-and-conditions"}
+                onAboutClick={onAboutClick}
+                onPrivacyClick={onPrivacyClick}
+                onDeliveryClick={onDeliveryClick}
+                onDisclaimerClick={onDisclaimerClick}
+            />
         </div>
     );
 }

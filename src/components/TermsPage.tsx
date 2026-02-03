@@ -12,6 +12,11 @@ interface TermsPageProps {
   currentUser?: any;
   onUserLogout?: () => void;
   onCartClick?: () => void;
+  onAboutClick?: () => void;
+  onPrivacyClick?: () => void;
+  onDeliveryClick?: () => void;
+  onTermsClick?: () => void;
+  onDisclaimerClick?: () => void;
 }
 
 export function TermsPage({
@@ -20,7 +25,12 @@ export function TermsPage({
   onUserLoginClick,
   currentUser,
   onUserLogout,
-  onCartClick
+  onCartClick,
+  onAboutClick,
+  onPrivacyClick,
+  onDeliveryClick,
+  onTermsClick,
+  onDisclaimerClick
 }: TermsPageProps) {
   const terms = mockTermsAndConditions;
 
@@ -32,6 +42,7 @@ export function TermsPage({
         currentUser={currentUser}
         onUserLogout={onUserLogout}
         onCartClick={onCartClick}
+        onAboutClick={onAboutClick}
       />
 
       <main className="flex-1">
@@ -87,7 +98,7 @@ export function TermsPage({
         </div>
       </main>
 
-      <Footer />
+      <Footer onTermsClick={onTermsClick} onAboutClick={onAboutClick} onPrivacyClick={onPrivacyClick} onDeliveryClick={onDeliveryClick} onDisclaimerClick={onDisclaimerClick} />
     </div>
   );
 }

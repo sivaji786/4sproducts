@@ -3,9 +3,13 @@ import { Mail, Globe } from "lucide-react";
 
 interface FooterProps {
     onTermsClick?: () => void;
+    onAboutClick?: () => void;
+    onPrivacyClick?: () => void;
+    onDeliveryClick?: () => void;
+    onDisclaimerClick?: () => void;
 }
 
-export function Footer({ onTermsClick }: FooterProps) {
+export function Footer({ onTermsClick, onAboutClick, onPrivacyClick, onDeliveryClick, onDisclaimerClick }: FooterProps) {
     return (
         <footer className="bg-[#103021] text-white">
             <div className="w-full lg:w-[85%] mx-auto px-4 sm:px-6 py-12 sm:py-16">
@@ -83,6 +87,50 @@ export function Footer({ onTermsClick }: FooterProps) {
                                         className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors underline underline-offset-4"
                                     >
                                         Terms & Conditions
+                                    </button>
+                                </>
+                            )}
+                            {onAboutClick && (
+                                <>
+                                    <span className="hidden sm:inline text-slate-600">•</span>
+                                    <button
+                                        onClick={onAboutClick}
+                                        className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors underline underline-offset-4"
+                                    >
+                                        About Us
+                                    </button>
+                                </>
+                            )}
+                            {onPrivacyClick && (
+                                <>
+                                    <span className="hidden sm:inline text-slate-600">•</span>
+                                    <button
+                                        onClick={onPrivacyClick}
+                                        className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors underline underline-offset-4"
+                                    >
+                                        Privacy Policy
+                                    </button>
+                                </>
+                            )}
+                            {onDeliveryClick && (
+                                <>
+                                    <span className="hidden sm:inline text-slate-600">•</span>
+                                    <button
+                                        onClick={onDeliveryClick}
+                                        className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors underline underline-offset-4"
+                                    >
+                                        Delivery & Shipping
+                                    </button>
+                                </>
+                            )}
+                            {onDisclaimerClick && (
+                                <>
+                                    <span className="hidden sm:inline text-slate-600">•</span>
+                                    <button
+                                        onClick={onDisclaimerClick}
+                                        className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors underline underline-offset-4"
+                                    >
+                                        Disclaimer
                                     </button>
                                 </>
                             )}

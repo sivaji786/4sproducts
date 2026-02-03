@@ -308,232 +308,147 @@ export const getVendorStatusColor = (status: string) => {
 };
 
 export const mockTermsAndConditions: TermsAndConditions = {
-  lastUpdated: "December 14, 2025",
-  introduction: "Welcome to Star Trading 4S Foods Pvt Ltd. These Terms and Conditions govern your use of our website and the purchase of our products. By accessing our website or purchasing our products, you agree to be bound by these terms. Please read them carefully.",
+  lastUpdated: "January 31, 2026",
+  introduction: "These terms and conditions (“Terms”) constitute an agreement between Star Trading 4s Foods Pvt. Ltd. (“Company,” “we,” “us,” or “our”), the owner and operator of the website www.startrading4sfoods.com and you, a user of the website. These Terms govern your use of the website. By continuing to use the website, you agree to read, understand, and accept these Terms. If you find any of these Terms disagreeable, you must not operate this website.",
   sections: [
     {
-      id: "company-info",
-      title: "1. Company Information",
-      icon: "Shield",
-      colorScheme: "red",
+      id: "eligibility",
+      title: "1. Eligibility Criteria",
+      icon: "UserCheck",
       content: [
-        "Company Name: Star Trading 4S Foods Pvt Ltd",
-        "Business Type: Professionally managed distribution, sales, brand promotion and channel management company",
-        "Contact Email: startrading4sfoods@gmail.com",
-        "Website: www.startrading4sfoods.com",
+        "This website and our business is not directed at children.",
+        "Users operating this website may be treated as they are of legal age eligible to use this website and they must be over the age of 18 years."
+      ],
+    },
+    {
+      id: "registration",
+      title: "2. Registration and Security",
+      icon: "Lock",
+      content: [
+        "User registration and login is must before placing an order on the website.",
+        "You are accountable for maintaining the security of the password you create during registration and for all activities conducted under your account.",
+        "If your account or password is used unauthorizedly without your consent the company is not responsible for any loss or damage."
+      ],
+    },
+    {
+      id: "nature-of-business",
+      title: "3. Nature of Business",
+      icon: "Briefcase",
+      content: [
+        "The Company is engaged in trading, marketing and distribution of food products manufactured by third parties or contract manufacturers under applicable FSSAI licences.",
+        "The Company does not manufacture food products unless expressly stated."
       ],
     },
     {
       id: "product-info",
-      title: "2. Product Information and Quality",
-      icon: "FileText",
-      colorScheme: "orange",
-      content: [
-        "We specialize in the distribution and sales of food products including instant foods, ready mixes, spices, bakery ingredients, organic products, cereals, and FMCG staples across India and international markets.",
-      ],
-      subsections: [
-        {
-          title: "Quality Standards",
-          items: [
-            "All products are processed in hygienic conditions and meet ISO quality standards",
-            "Product descriptions, images, and nutritional information are provided for reference and may vary slightly",
-            "We use premium grade ingredients with enhanced nutritional value",
-            "Products are designed for convenience and modern lifestyles",
-            "Shelf life and storage instructions are clearly marked on packaging",
-          ],
-        },
-      ],
-    },
-    {
-      id: "orders-pricing",
-      title: "3. Orders and Pricing",
-      icon: "Scale",
-      colorScheme: "blue",
-      subsections: [
-        {
-          title: "Order Placement",
-          items: [
-            "Orders can be placed through authorized distributors, retailers, or direct channels",
-            "Order confirmation will be sent via email or communication channel used",
-            "We reserve the right to refuse or cancel orders in certain circumstances",
-            "Bulk orders and wholesale inquiries are welcome",
-          ],
-        },
-        {
-          title: "Pricing",
-          items: [
-            "All prices are subject to change without prior notice",
-            "Prices displayed are in Indian Rupees (₹) unless otherwise specified",
-            "Applicable taxes, duties, and shipping charges will be added as per regulations",
-            "Special discounts and promotional offers are subject to specific terms",
-          ],
-        },
-      ],
-    },
-    {
-      id: "payment-terms",
-      title: "4. Payment Terms",
-      icon: "UserCheck",
-      colorScheme: "green",
-      content: [
-        "Payment methods accepted include bank transfers, digital payments, and other authorized channels",
-        "Payment terms for business partners will be as per mutually agreed contracts",
-        "All payments must be made in Indian Rupees unless otherwise agreed",
-        "Invoice details and GST compliance will be provided for all transactions",
-        "Late payment charges may apply as per agreed terms",
-      ],
-    },
-    {
-      id: "delivery-shipping",
-      title: "5. Delivery and Shipping",
+      title: "4. Product Information",
       icon: "FileText",
       content: [
-        "We deliver across India and select international markets",
-        "Delivery timelines will be communicated at the time of order confirmation",
-        "Shipping charges are calculated based on location and order size",
-        "Risk of loss and title pass to the buyer upon delivery",
-        "Delivery delays due to force majeure or unforeseen circumstances are not our liability",
-        "Customers must inspect products upon delivery and report damages immediately",
+        "Product descriptions, ingrédients, nutritional values and shelf life are provided as per information received from manufacturers and FSSAI compliant labels.",
+        "Images and illustrations are indicative and actual products may vary due to batch, packaging or regulatory updates."
       ],
     },
     {
-      id: "returns-refunds",
-      title: "6. Returns and Refunds",
-      icon: "FileText",
-      subsections: [
-        {
-          title: "Return Policy",
-          items: [
-            "Returns are accepted only for damaged, defective, or incorrect products",
-            "Claims must be raised within 48 hours of delivery with photographic evidence",
-            "Products must be in original packaging with seals intact",
-            "Perishable items and opened packages cannot be returned",
-          ],
-        },
-        {
-          title: "Refund Policy",
-          items: [
-            "Refunds will be processed after inspection and approval of returned products",
-            "Refund timeline is 7-14 business days from approval",
-            "Refunds will be issued through the original payment method",
-            "Shipping charges are non-refundable unless the error is from our side",
-          ],
-        },
-      ],
-    },
-    {
-      id: "food-safety",
-      title: "7. Food Safety and Compliance",
-      icon: "Shield",
+      id: "orders-acceptance",
+      title: "5. Orders and Acceptance",
+      icon: "CheckSquare",
       content: [
-        "All products comply with FSSAI (Food Safety and Standards Authority of India) regulations",
-        "Products are manufactured and stored in hygienic, quality-controlled environments",
-        "Allergen information is provided on product packaging where applicable",
-        "Customers with specific dietary requirements should check product labels carefully",
-        "We are not liable for allergic reactions due to undisclosed sensitivities",
+        "Orders can be placed through our website. Minimum Order is Rs.300/- and no limit for maximum place of order.",
+        "Order confirmation will be sent via email or communication channel used.",
+        "We reserve the right to refuse or cancel orders in certain circumstances.",
+        "Bulk orders and wholesale inquiries are welcome.",
+        "All orders are subject to acceptance by the Company.",
+        "The Company reserves the right to reject or cancel orders without assigning reasons.",
+        "Orders once confirmed shall not be cancelled except with written consent."
       ],
     },
     {
-      id: "intellectual-property",
-      title: "8. Intellectual Property",
-      icon: "FileText",
+      id: "pricing-payment",
+      title: "6. Pricing and Terms of Payment",
+      icon: "CreditCard",
       content: [
-        "All content on our website, including logos, trademarks, images, and text, is owned by Star Trading 4S Foods Pvt Ltd or licensed partners",
-        "Unauthorized use, reproduction, or distribution of our content is prohibited",
-        "Product names and brands we distribute belong to their respective owners",
-        "We respect intellectual property rights and expect the same from our customers",
+        "The prices displayed on the website are in Indian Rupees inclusive of GST.",
+        "Payment for orders must be made based on the website's specification of prices.",
+        "The payment is unconditional and irreversible. After confirmation of the payment the order will be placed for shipping.",
+        "Shipping and delivery charges are not included in the listed prices. After placing an order, based on the location, the delivery/ shipping charges, if any, shall be shown at checkout.",
+        "The company reserves the right to correct the wrong product description or prices before shipping the product order.",
+        "Price changes, if any, will be posted on the website. If prices change after you place an order, you are not required to pay the new price."
       ],
     },
     {
-      id: "liability",
-      title: "9. Limitation of Liability",
+      id: "online-sales",
+      title: "7. Online Sales & Delivery Clause",
+      icon: "Truck",
+      content: [
+        "Products are sold by Star Trading 4s Foods Pvt. Ltd, a food products trading company duly registered under applicable laws and holding valid FSSAI licence.",
+        "All products are dispatched in sealed condition as per food safety norms.",
+        "Risk in the goods passes upon handover to the delivery partner/ Customer."
+      ],
+    },
+    {
+      id: "returns",
+      title: "8. Limitation of Returns (Food Products)",
+      icon: "RotateCcw",
+      content: [
+        "In accordance with food safety and consumer protection laws, food products are non-returnable once delivered except in cases of wrong supply, damaged packing or expired goods.",
+        "Taste, smell or personal preference is not a valid return for packaged food."
+      ],
+    },
+    {
+      id: "prohibited-uses",
+      title: "9. Rules for Prohibited uses",
       icon: "AlertCircle",
-      colorScheme: "yellow",
       content: [
-        "Our liability is limited to the purchase price of the product",
-        "We are not liable for indirect, incidental, or consequential damages",
-        "Customers use products at their own risk and discretion",
-        "We recommend following storage and usage instructions for optimal results",
-        "Claims must be supported by proof of purchase and evidence",
+        "You are prohibited from using the website or its content to:",
+        "a) modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, sell, lease, translate, disassemble, or otherwise exploit the website or any portion thereof",
+        "b) to upload or publish any content that violates the legal rights of others",
+        "c) to harass, abuse, insult, harm, defame",
+        "d) to upload or distribute viruses, bugs, trap doors, dangerous code, or other similar software or programs that may impair the operation of the website or another person’s computer",
+        "e) to make defamatory, disparaging, inappropriate, or indecent comments",
+        "f) to access information or materials on this site through unauthorized means"
       ],
     },
     {
-      id: "partnerships",
-      title: "10. Business Partnerships and Distribution",
-      icon: "FileText",
+      id: "termination",
+      title: "10. Termination",
+      icon: "XCircle",
       content: [
-        "We work with retailers, wholesalers, supermarkets, and distributors across India and international markets:",
-      ],
-      subsections: [
-        {
-          title: "Partnership Terms",
-          items: [
-            "Partnership terms are governed by separate agreements",
-            "Brand promotion and channel management services are available",
-            "We support partners with marketing materials and product training",
-            "Exclusive distribution rights may be granted based on performance and commitment",
-            "Territory and pricing policies are defined in partnership contracts",
-          ],
-        },
+        "We reserve the right to suspend or terminate user access to the website if the user violates any of these Terms.",
+        "User can terminate this agreement at any time by discontinuing use of the website.",
+        "User must settle any outstanding payments to Company before termination."
       ],
     },
     {
-      id: "privacy",
-      title: "11. Privacy and Data Protection",
+      id: "modification",
+      title: "11. Modification of Terms and Conditions",
+      icon: "Edit3",
+      content: [
+        "We amend these Terms without notifying users. The updated terms and conditions become effective when posted on the website.",
+        "If you find the revised terms and conditions unacceptable, you must stop using the service.",
+        "Continuing to use the website show your acceptance of the updated terms and conditions."
+      ],
+    },
+    {
+      id: "indemnification",
+      title: "12. Indemnification",
+      icon: "ShieldAlert",
+      content: [
+        "You agree to indemnify, defend, and hold Star Trading 4s Foods Pvt Ltd, its subsidiaries, affiliates, officers, and employees harmless from and against any and all losses, costs, expenses (including reasonable attorney fees) arising from your use of the services, violation of these terms and conditions, violation of third-party rights, or violation of applicable laws, rules, or regulations.",
+        "This indemnification obligation survives the termination of these terms and your use of the service."
+      ],
+    },
+    {
+      id: "infringement",
+      title: "13. Infringement Policy",
       icon: "Shield",
       content: [
-        "We collect and use personal information only for order processing and communication",
-        "Customer data is kept confidential and not shared with third parties without consent",
-        "We implement security measures to protect your information",
-        "Customers can request data deletion or modification by contacting us",
-        "Our practices comply with applicable data protection laws",
+        "All trademarks, text, images, software, program names, service names, trade names, user interfaces, source code, icons, photographs, and other content displayed on the website are the exclusive property of Star Trading 4s Foods Pvt. Ltd.",
+        "Users of the website agree not to duplicate, sell, transfer, create derivative works, or distribute content without permission."
       ],
-    },
-    {
-      id: "dispute-resolution",
-      title: "12. Dispute Resolution",
-      icon: "Scale",
-      content: [
-        "All disputes will first be addressed through direct communication and negotiation",
-        "If unresolved, disputes will be subject to arbitration as per Indian laws",
-        "The jurisdiction for legal matters is the courts in our registered business location",
-        "We encourage amicable resolution of all conflicts",
-      ],
-    },
-    {
-      id: "modifications",
-      title: "13. Modifications to Terms",
-      icon: "FileText",
-      content: [
-        "We reserve the right to modify these terms at any time",
-        "Updated terms will be posted on our website with the revision date",
-        "Continued use of our services after changes constitutes acceptance",
-        "Significant changes will be communicated to registered customers",
-      ],
-    },
-    {
-      id: "governing-law",
-      title: "14. Governing Law",
-      icon: "Scale",
-      content: [
-        "These Terms and Conditions are governed by and construed in accordance with the laws of India. Any legal action or proceeding arising out of these terms shall be subject to the exclusive jurisdiction of the courts in India.",
-      ],
-    },
-    {
-      id: "contact",
-      title: "15. Contact Us",
-      icon: "Mail",
-      highlighted: true,
-      content: [
-        "If you have any questions about these Terms and Conditions, please contact us:",
-        "Email: startrading4sfoods@gmail.com",
-        "Website: www.startrading4sfoods.com",
-        "Our team is available during business hours to assist with inquiries, orders, and support.",
-      ],
-    },
+    }
   ],
-  acceptanceStatement: "By accessing our website or purchasing our products, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.",
-  closingNote: "Thank you for choosing Star Trading 4S Foods Pvt Ltd. We are committed to providing you with high-quality food products and excellent service.",
+  acceptanceStatement: "By using this website, you acknowledge that you have read, understood, and agreed to this Disclaimer.",
+  closingNote: "These Terms and Conditions constitute the entire agreement between Star Trading 4s Foods Pvt.Ltd and user (you) and govern your use of the website.",
 };
 
 // Mock customer users for login/registration

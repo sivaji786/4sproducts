@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Eye, EyeOff, LogIn, Zap } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -10,9 +10,6 @@ import authService from "../services/auth.service";
 interface LoginPageProps {
   onLogin: () => void;
 }
-
-const DEMO_EMAIL = "admin@startrading.com";
-const DEMO_PASSWORD = "admin123";
 
 export function LoginPage({ onLogin }: LoginPageProps) {
   const [email, setEmail] = useState("");
@@ -36,21 +33,6 @@ export function LoginPage({ onLogin }: LoginPageProps) {
     }
   };
 
-  const handleQuickLogin = async () => {
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASSWORD);
-    setError("");
-    setLoading(true);
-
-    try {
-      await authService.adminLogin(DEMO_EMAIL, DEMO_PASSWORD);
-      onLogin();
-    } catch (err: any) {
-      setError(err.response?.data?.message || err.message || "Quick login failed");
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
@@ -67,32 +49,6 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               <p className="text-gray-600">Sign in to access the admin portal</p>
             </div>
 
-            {/* Quick Login Button */}
-            <div className="mb-6">
-              <Button
-                type="button"
-                onClick={handleQuickLogin}
-                disabled={loading}
-                className="w-full bg-gradient-to-r from-purple-600 to-orange-500 hover:from-purple-700 hover:to-orange-600 text-white disabled:opacity-50"
-              >
-                <Zap className="w-4 h-4 mr-2" />
-                {loading ? "Signing in..." : "Quick Login (Demo)"}
-              </Button>
-              <p className="text-center text-sm text-gray-500 mt-2">
-                Uses admin@startrading.com credentials
-              </p>
-            </div>
-
-            {/* Divider */}
-            <div className="relative mb-6">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300"></div>
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Or sign in manually</span>
-              </div>
-            </div>
-
             {/* Login Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
@@ -106,7 +62,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="admin@startrading.com"
+                  placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -150,15 +106,6 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 {loading ? "Signing in..." : "Sign In"}
               </Button>
             </form>
-
-            {/* Demo Credentials Info */}
-            <div className="mt-6 p-4 bg-gray-50 rounded border border-gray-200">
-              <p className="text-sm text-gray-700 mb-2">
-                <strong>Demo Credentials:</strong>
-              </p>
-              <p className="text-sm text-gray-600">Email: {DEMO_EMAIL}</p>
-              <p className="text-sm text-gray-600">Password: {DEMO_PASSWORD}</p>
-            </div>
           </div>
         </div>
       </main>

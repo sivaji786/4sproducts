@@ -109,16 +109,6 @@ export function UserLoginPage({ onLogin, onRegister, onBack }: UserLoginPageProp
               </div>
             </div>
 
-            {/* Demo Credentials */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-900 mb-2">
-                <strong>Demo Credentials:</strong>
-              </p>
-              <div className="text-xs text-blue-800 space-y-1">
-                <p>Email: demo@customer.com</p>
-                <p>Password: password123</p>
-              </div>
-            </div>
 
             {/* Submit Button */}
             <Button

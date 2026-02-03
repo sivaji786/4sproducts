@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import { ProductListPage } from "./components/ProductListPage";
 import { ProductDetailPage } from "./components/ProductDetailPage";
 import { TermsPage } from "./components/TermsPage";
+import { AboutUsPage } from "./components/AboutUsPage";
+import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
+import { DeliveryShippingPage } from "./components/DeliveryShippingPage";
+import { DisclaimerPage } from "./components/DisclaimerPage";
 import { LoginPage } from "./components/LoginPage";
 import { UserLoginPage } from "./components/UserLoginPage";
 import { UserRegistrationPage } from "./components/UserRegistrationPage";
@@ -16,14 +20,13 @@ import { CartPage } from "./components/CartPage";
 import { CheckoutPage } from "./components/CheckoutPage";
 import { Product } from "./types/product";
 import { TermsAndConditions } from "./types/terms";
-import { User } from "./types/user";
 import { Toaster } from "./components/ui/sonner";
 import authService from "./services/auth.service";
 import productService from "./services/product.service";
 import termsService from "./services/terms.service";
 import { toast } from "sonner";
 
-type Page = "products" | "detail" | "terms" | "login" | "userLogin" | "userRegister" | "admin" | "customerPortal" | "viewProduct" | "editProduct" | "addProduct" | "viewAdminTerms" | "editAdminTerms" | "checkout" | "cart";
+type Page = "products" | "detail" | "terms" | "privacy" | "about" | "delivery" | "disclaimer" | "login" | "userLogin" | "userRegister" | "admin" | "customerPortal" | "viewProduct" | "editProduct" | "addProduct" | "viewAdminTerms" | "editAdminTerms" | "checkout" | "cart";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>("products");
@@ -33,6 +36,7 @@ export default function App() {
   const [adminTab, setAdminTab] = useState<"overview" | "products" | "terms" | "orders" | "quotations" | "customers" | "vendors" | "categories" | "settings" | "media">("overview");
   const [portalTab, setPortalTab] = useState<"dashboard" | "orders" | "clients" | "profile">("dashboard");
   const [isInitializing, setIsInitializing] = useState(true);
+  const [redirectPath, setRedirectPath] = useState<string | null>(null);
 
   // Advanced Hash Syncing
   useEffect(() => {
@@ -76,6 +80,19 @@ export default function App() {
           setCurrentPage("terms");
           break;
 
+        case "about":
+          setCurrentPage("about");
+          break;
+        case "privacy-policy":
+          setCurrentPage("privacy");
+          break;
+        case "delivery-shipping":
+          setCurrentPage("delivery");
+          break;
+        case "disclaimer":
+          setCurrentPage("disclaimer");
+          break;
+
         case "login":
           setCurrentPage("userLogin");
           break;
@@ -85,7 +102,13 @@ export default function App() {
           break;
 
         case "checkout":
-          setCurrentPage("checkout");
+          if (!userData || isAdmin) {
+            setRedirectPath("checkout");
+            toast.info("Please login to proceed to checkout");
+            window.location.hash = "login";
+          } else {
+            setCurrentPage("checkout");
+          }
           break;
 
         case "cart":
@@ -216,10 +239,14 @@ export default function App() {
 
   const handleUserLogin = (user: { id: string; email: string; firstName: string; lastName: string }) => {
     setCurrentUser(user);
-    window.location.hash = "home";
+    if (redirectPath) {
+      window.location.hash = redirectPath;
+      setRedirectPath(null);
+    } else {
+      window.location.hash = "home";
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
   const handleUserLogout = () => {
     authService.clearAuth();
     setCurrentUser(null);
@@ -227,7 +254,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleUserRegister = (user: User) => {
+  const handleUserRegister = () => {
     window.location.hash = "login";
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -295,7 +322,13 @@ export default function App() {
   };
 
   const handleCheckout = () => {
-    window.location.hash = "checkout";
+    if (!currentUser) {
+      setRedirectPath("checkout");
+      toast.info("Please login to proceed to checkout");
+      window.location.hash = "login";
+    } else {
+      window.location.hash = "checkout";
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -316,6 +349,44 @@ export default function App() {
   };
 
   const handleBackFromTerms = () => {
+    window.location.hash = "home";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleAboutClick = () => {
+    window.location.hash = "about";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handlePrivacyClick = () => {
+    window.location.hash = "privacy-policy";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackFromPrivacy = () => {
+    window.location.hash = "home";
+  };
+
+  const handleDeliveryClick = () => {
+    window.location.hash = "delivery-shipping";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackFromDelivery = () => {
+    window.location.hash = "home";
+  };
+
+  const handleDisclaimerClick = () => {
+    window.location.hash = "disclaimer";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackFromDisclaimer = () => {
+    window.location.hash = "home";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackFromAbout = () => {
     window.location.hash = "home";
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -452,6 +523,9 @@ export default function App() {
             currentUser={currentUser}
             onUserLogout={handleUserLogout}
             onCartClick={() => window.location.hash = "cart"}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
           />
         ) : null;
       case "terms":
@@ -463,6 +537,73 @@ export default function App() {
             currentUser={currentUser}
             onUserLogout={handleUserLogout}
             onCartClick={() => window.location.hash = "cart"}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onTermsClick={handleTermsClick}
+            onDisclaimerClick={handleDisclaimerClick}
+          />
+        );
+      case "about":
+        return (
+          <AboutUsPage
+            onBack={handleBackFromAbout}
+            onLoginClick={handleLoginClick}
+            onUserLoginClick={handleUserLoginClick}
+            currentUser={currentUser}
+            onUserLogout={handleUserLogout}
+            onCartClick={() => window.location.hash = "cart"}
+            onTermsClick={handleTermsClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
+          />
+        );
+      case "privacy":
+        return (
+          <PrivacyPolicyPage
+            onBack={handleBackFromPrivacy}
+            onLoginClick={handleLoginClick}
+            onUserLoginClick={handleUserLoginClick}
+            currentUser={currentUser}
+            onUserLogout={handleUserLogout}
+            onCartClick={() => window.location.hash = "cart"}
+            onTermsClick={handleTermsClick}
+            onAboutClick={handleAboutClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
+          />
+        );
+      case "delivery":
+        return (
+          <DeliveryShippingPage
+            onBack={handleBackFromDelivery}
+            onLoginClick={handleLoginClick}
+            onUserLoginClick={handleUserLoginClick}
+            currentUser={currentUser}
+            onUserLogout={handleUserLogout}
+            onCartClick={() => window.location.hash = "cart"}
+            onTermsClick={handleTermsClick}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
+          />
+        );
+      case "disclaimer":
+        return (
+          <DisclaimerPage
+            onBack={handleBackFromDisclaimer}
+            onLoginClick={handleLoginClick}
+            onUserLoginClick={handleUserLoginClick}
+            currentUser={currentUser}
+            onUserLogout={handleUserLogout}
+            onCartClick={() => window.location.hash = "cart"}
+            onTermsClick={handleTermsClick}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
           />
         );
       case "checkout":
@@ -472,6 +613,10 @@ export default function App() {
             onBack={handleBack}
             onSuccess={handleCheckoutSuccess}
             onCartClick={() => window.location.hash = "cart"}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
           />
         );
       case "cart":
@@ -484,6 +629,10 @@ export default function App() {
             currentUser={currentUser}
             onUserLogout={handleUserLogout}
             onTermsClick={handleTermsClick}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
           />
         );
       default:
@@ -492,6 +641,10 @@ export default function App() {
             onProductClick={handleProductClick}
             onLoginClick={handleLoginClick}
             onTermsClick={handleTermsClick}
+            onAboutClick={handleAboutClick}
+            onPrivacyClick={handlePrivacyClick}
+            onDeliveryClick={handleDeliveryClick}
+            onDisclaimerClick={handleDisclaimerClick}
             onUserLoginClick={handleUserLoginClick}
             currentUser={currentUser}
             onUserLogout={handleUserLogout}

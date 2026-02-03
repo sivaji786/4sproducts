@@ -31,17 +31,25 @@ interface ProductDetailPageProps {
     } | null;
     onUserLogout?: () => void;
     onCartClick?: () => void;
+    onAboutClick?: () => void;
+    onPrivacyClick?: () => void;
+    onDeliveryClick?: () => void;
+    onDisclaimerClick?: () => void;
 }
 
 export function ProductDetailPage({
     product,
     onBack,
     onTermsClick,
+    onAboutClick,
     onLoginClick,
     onUserLoginClick,
     currentUser,
     onUserLogout,
-    onCartClick
+    onCartClick,
+    onPrivacyClick,
+    onDeliveryClick,
+    onDisclaimerClick
 }: ProductDetailPageProps) {
     const addItem = useCartStore((state) => state.addItem);
 
@@ -58,6 +66,7 @@ export function ProductDetailPage({
                 currentUser={currentUser}
                 onUserLogout={onUserLogout}
                 onCartClick={onCartClick}
+                onAboutClick={onAboutClick}
             />
 
             {/* Product Hero Header */}
@@ -242,7 +251,7 @@ export function ProductDetailPage({
                 </div>
             </div>
 
-            <Footer onTermsClick={onTermsClick} />
+            <Footer onTermsClick={onTermsClick} onAboutClick={onAboutClick} onPrivacyClick={onPrivacyClick} onDeliveryClick={onDeliveryClick} onDisclaimerClick={onDisclaimerClick} />
         </div>
     );
 }

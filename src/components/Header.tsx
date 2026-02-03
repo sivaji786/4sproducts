@@ -22,9 +22,10 @@ interface HeaderProps {
   } | null;
   onUserLogout?: () => void;
   onCartClick?: () => void;
+  onAboutClick?: () => void;
 }
 
-export function Header({ isAdmin = false, onLogout, onUserLoginClick, currentUser, onUserLogout, onCartClick }: HeaderProps) {
+export function Header({ isAdmin = false, onLogout, onUserLoginClick, currentUser, onUserLogout, onCartClick, onAboutClick }: HeaderProps) {
   const totalItems = useCartStore((state) => state.getTotalItems());
 
   return (
@@ -38,6 +39,21 @@ export function Header({ isAdmin = false, onLogout, onUserLoginClick, currentUse
           >
             <img src={logo} alt="Star Trading 4S Foods Logo" className="h-10 sm:h-12 w-auto" />
           </button>
+
+          <div className="flex items-center gap-3 sm:gap-6 ml-1 sm:ml-4">
+            <button
+              onClick={() => window.location.hash = "home"}
+              className="text-white hover:text-[#ffd600] text-[10px] sm:text-sm font-bold transition-colors uppercase tracking-wider"
+            >
+              Home
+            </button>
+            <button
+              onClick={onAboutClick}
+              className="text-white hover:text-[#ffd600] text-[10px] sm:text-sm font-bold transition-colors uppercase tracking-wider whitespace-nowrap"
+            >
+              About Us
+            </button>
+          </div>
 
           <div className="flex items-center gap-4">
             {!isAdmin && (

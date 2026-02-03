@@ -19,16 +19,24 @@ interface ProductListPageProps {
   } | null;
   onUserLogout?: () => void;
   onCartClick?: () => void;
+  onAboutClick?: () => void;
+  onPrivacyClick?: () => void;
+  onDeliveryClick?: () => void;
+  onDisclaimerClick?: () => void;
 }
 
 export function ProductListPage({
   onProductClick,
   onLoginClick,
   onTermsClick,
+  onAboutClick,
   onUserLoginClick,
   currentUser,
   onUserLogout,
-  onCartClick
+  onCartClick,
+  onPrivacyClick,
+  onDeliveryClick,
+  onDisclaimerClick
 }: ProductListPageProps) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -61,6 +69,7 @@ export function ProductListPage({
         currentUser={currentUser}
         onUserLogout={onUserLogout}
         onCartClick={onCartClick}
+        onAboutClick={onAboutClick}
       />
 
 
@@ -241,7 +250,7 @@ export function ProductListPage({
       </section>
 
       {/* Premium Footer */}
-      <Footer onTermsClick={onTermsClick} />
+      <Footer onTermsClick={onTermsClick} onAboutClick={onAboutClick} onPrivacyClick={onPrivacyClick} onDeliveryClick={onDeliveryClick} onDisclaimerClick={onDisclaimerClick} />
     </div>
   );
 }

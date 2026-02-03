@@ -19,6 +19,10 @@ interface CartPageProps {
     } | null;
     onUserLogout?: () => void;
     onTermsClick?: () => void;
+    onAboutClick?: () => void;
+    onPrivacyClick?: () => void;
+    onDeliveryClick?: () => void;
+    onDisclaimerClick?: () => void;
 }
 
 export function CartPage({
@@ -28,7 +32,11 @@ export function CartPage({
     onUserLoginClick,
     currentUser,
     onUserLogout,
-    onTermsClick
+    onTermsClick,
+    onAboutClick,
+    onPrivacyClick,
+    onDeliveryClick,
+    onDisclaimerClick
 }: CartPageProps) {
     const { items, updateQuantity, removeItem, getTotalPrice, getTotalItems } = useCartStore();
 
@@ -40,6 +48,7 @@ export function CartPage({
                 currentUser={currentUser}
                 onUserLogout={onUserLogout}
                 onCartClick={() => { }} // Already on cart page
+                onAboutClick={onAboutClick}
             />
 
             <main className="flex-1 py-12 px-4 sm:px-6">
@@ -189,7 +198,7 @@ export function CartPage({
                 </div>
             </main>
 
-            <Footer onTermsClick={onTermsClick} />
+            <Footer onTermsClick={onTermsClick} onAboutClick={onAboutClick} onPrivacyClick={onPrivacyClick} onDeliveryClick={onDeliveryClick} onDisclaimerClick={onDisclaimerClick} />
         </div>
     );
 }

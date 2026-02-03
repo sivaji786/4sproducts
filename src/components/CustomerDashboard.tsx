@@ -43,15 +43,15 @@ export function CustomerDashboard({ userId }: CustomerDashboardProps) {
     const getStatusColor = (status: string) => {
         switch (status) {
             case "pending":
-                return "text-yellow-600 bg-yellow-50";
+                return "text-amber-700 bg-amber-100 border-amber-200";
             case "shipped":
-                return "text-purple-600 bg-purple-50";
+                return "text-indigo-700 bg-indigo-100 border-indigo-200";
             case "delivered":
-                return "text-green-600 bg-green-50";
+                return "text-emerald-700 bg-emerald-100 border-emerald-200";
             case "cancelled":
-                return "text-red-600 bg-red-50";
+                return "text-rose-700 bg-rose-100 border-rose-200";
             default:
-                return "text-gray-600 bg-gray-50";
+                return "text-slate-600 bg-slate-100 border-slate-200";
         }
     };
 
@@ -101,10 +101,10 @@ export function CustomerDashboard({ userId }: CustomerDashboardProps) {
                     </CardHeader>
                 </Card>
 
-                <Card className="rounded-3xl border-slate-100 shadow-sm border bg-[#103021]">
+                <Card className="rounded-3xl border-slate-100 shadow-sm border">
                     <CardHeader className="pb-3">
-                        <CardDescription className="font-bold uppercase tracking-widest text-[10px] text-white/60">Total Value</CardDescription>
-                        <CardTitle className="text-2xl font-black text-[#ffd600]">{formatCurrency(stats.totalSpent)}</CardTitle>
+                        <CardDescription className="font-bold uppercase tracking-widest text-[10px]">Total Value</CardDescription>
+                        <CardTitle className="text-3xl font-black text-emerald-600">{formatCurrency(stats.totalSpent)}</CardTitle>
                     </CardHeader>
                 </Card>
             </div>
@@ -134,7 +134,7 @@ export function CustomerDashboard({ userId }: CustomerDashboardProps) {
                             {recentOrders.map((order) => (
                                 <div
                                     key={order.id}
-                                    className="flex items-center justify-between p-6 border border-slate-50 rounded-2xl hover:bg-slate-50/50 transition-colors group"
+                                    className="flex items-center justify-between p-8 border border-slate-100 rounded-[2rem] hover:bg-slate-50/80 transition-all hover:shadow-md group"
                                 >
                                     <div className="flex-1">
                                         <div className="flex items-center gap-4 mb-2">
@@ -142,7 +142,7 @@ export function CustomerDashboard({ userId }: CustomerDashboardProps) {
                                                 Order #{order.id}
                                             </span>
                                             <span
-                                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${getStatusColor(
+                                                className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${getStatusColor(
                                                     order.status
                                                 )}`}
                                             >
@@ -160,7 +160,7 @@ export function CustomerDashboard({ userId }: CustomerDashboardProps) {
                                     </div>
                                     <div className="text-right">
                                         <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Total</p>
-                                        <p className="text-lg font-black text-[#103021]">
+                                        <p className="text-xl font-black text-[#103021]">
                                             {formatCurrency(order.total_amount)}
                                         </p>
                                     </div>
